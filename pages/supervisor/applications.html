@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Applications - TrainUp</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    TrainUp
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="companies.html" class="nav-item">
+                    <i class="fas fa-building"></i>
+                    <span>Companies</span>
+                </a>
+                <a href="internships.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Review Internships</span>
+                </a>
+                <a href="applications.html" class="nav-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Review Applications</span>
+                </a>
+                <a href="students.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Monitor Students</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-info">
+                        <h4 id="supervisorName">Supervisor</h4>
+                        <p id="userEmail">supervisor@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>
+                        <span>Pending Applications</span>
+                        <i class="fas fa-file-alt"></i>
+                    </h1>
+                    <p>Review student applications before they are sent to companies</p>
+                </div>
+            </div>
+
+            <!-- Alert Messages -->
+            <div id="alertMessage" class="alert" style="display: none;"></div>
+
+            <!-- Filter Tabs -->
+            <div class="content-section">
+                <div style="display: flex; gap: 1rem; border-bottom: 2px solid var(--border-color); margin-bottom: 1.5rem;">
+                    <button class="filter-tab active" data-filter="all" onclick="filterApplications('all')">
+                        All Applications
+                    </button>
+                    <button class="filter-tab" data-filter="new" onclick="filterApplications('new')">
+                        New
+                    </button>
+                </div>
+            </div>
+
+            <style>
+                .filter-tab {
+                    padding: 0.75rem 1.5rem;
+                    background: white;
+                    border: 2px solid var(--border-color);
+                    border-radius: var(--radius-lg);
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: var(--transition);
+                    color: var(--text-secondary);
+                    font-size: 0.9375rem;
+                    letter-spacing: 0.01em;
+                }
+                
+                .filter-tab:hover {
+                    border-color: var(--primary-light);
+                    color: var(--primary-color);
+                    background: rgba(30, 58, 138, 0.05);
+                    transform: translateY(-1px);
+                    box-shadow: var(--shadow-sm);
+                }
+                
+                .filter-tab.active {
+                    background: var(--primary-color);
+                    color: white;
+                    border-color: var(--primary-color);
+                }
+                
+                .filter-tab.active:hover {
+                    background: var(--primary-dark);
+                    border-color: var(--primary-dark);
+                    color: white;
+                }
+            </style>
+
+            <!-- Applications List -->
+            <div class="content-section">
+                <div id="applicationsList">
+                    <div class="empty-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <h3>Loading Applications...</h3>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Review Application</h2>
+                <button class="modal-close" onclick="closeReviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="reviewModalBody" style="max-height: 70vh; overflow-y: auto;">
+                <!-- Content will be loaded here -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeReviewModal()">
+                    Cancel
+                </button>
+                <button class="btn btn-danger" id="rejectBtn" onclick="rejectApplication()">
+                    <i class="fas fa-times"></i>
+                    Reject
+                </button>
+                <button class="btn btn-primary" id="approveBtn" onclick="approveApplication()">
+                    <i class="fas fa-check"></i>
+                    Approve & Forward to Company
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/supervisor/applications.js"></script>
+    <script>
+        // Add supervisor-pages class to body for color override
+        document.body.classList.add('supervisor-pages');
+    </script>
+</body>
+</html>
+

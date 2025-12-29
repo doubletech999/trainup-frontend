@@ -14,6 +14,33 @@
     
     <!-- Chart.js for charts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <style>
+        .list-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            margin-bottom: 0.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .list-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .list-meta span i {
+            margin-right: 0.35rem;
+            color: var(--primary-color);
+        }
+    </style>
 </head>
 <body>
     <div class="dashboard-container">
@@ -33,15 +60,23 @@
                 </a>
                 <a href="companies.html" class="nav-item">
                     <i class="fas fa-building"></i>
-                    <span>Verify Companies</span>
+                    <span>Companies</span>
                 </a>
                 <a href="internships.html" class="nav-item">
                     <i class="fas fa-briefcase"></i>
                     <span>Review Internships</span>
                 </a>
+                <a href="applications.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Review Applications</span>
+                </a>
                 <a href="students.html" class="nav-item">
                     <i class="fas fa-user-graduate"></i>
                     <span>Monitor Students</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
                 </a>
                 <a href="reports.html" class="nav-item active">
                     <i class="fas fa-chart-bar"></i>
@@ -90,10 +125,6 @@
                             <option value="90">Last 90 Days</option>
                             <option value="365">Last Year</option>
                         </select>
-                        <button class="btn btn-primary" onclick="exportReport()">
-                            <i class="fas fa-download"></i>
-                            Export PDF
-                        </button>
                     </div>
                 </div>
             </div>
@@ -121,6 +152,12 @@
             <div id="alertMessage" class="alert" style="display: none;"></div>
 
             <!-- Key Metrics -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="margin: 0; color: var(--text-primary);">Statistics</h2>
+                <button class="btn btn-primary" onclick="exportReport()">
+                    Export CSV
+                </button>
+            </div>
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-card-header">
@@ -268,151 +305,584 @@
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/global-actions.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
     <script>
-        // Initialize charts
-        let studentsChart, internshipsChart, companiesChart, trendsChart;
+        let studentsChart = null;
+        let internshipsChart = null;
+        let companiesChart = null;
+        let trendsChart = null;
+        let isLoadingReports = false; // Flag to prevent multiple simultaneous requests
 
-        function updateReports() {
-            const dateRange = document.getElementById('dateRange').value;
-            // TODO: Fetch data based on date range
-            loadReports();
+        async function updateReports() {
+            await loadReports();
         }
 
-        function loadReports() {
-            // Sample data - replace with actual API calls
-            const stats = {
-                totalStudents: 125,
-                activeInternships: 89,
-                completedInternships: 156,
-                averageRating: 4.7
-            };
-
-            document.getElementById('totalStudents').textContent = stats.totalStudents;
-            document.getElementById('activeInternships').textContent = stats.activeInternships;
-            document.getElementById('completedInternships').textContent = stats.completedInternships;
-            document.getElementById('averageRating').textContent = stats.averageRating.toFixed(1);
-
-            // Initialize charts
-            initializeCharts();
-        }
-
-        function initializeCharts() {
-            // Students Progress Chart
-            const studentsCtx = document.getElementById('studentsChart');
-            if (studentsCtx) {
-                studentsChart = new Chart(studentsCtx, {
-                    type: 'line',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                        datasets: [{
-                            label: 'Active Students',
-                            data: [65, 75, 85, 95, 105, 125],
-                            borderColor: 'rgb(30, 58, 138)',
-                            backgroundColor: 'rgba(30, 58, 138, 0.1)',
-                            tension: 0.4
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        }
-                    }
-                });
+        async function loadReports() {
+            // Prevent multiple simultaneous requests
+            if (isLoadingReports) {
+                console.log('Reports already loading, skipping...');
+                return;
             }
+            
+            try {
+                isLoadingReports = true;
+                showAlert('Loading analytics...', 'info');
+                const response = await getSupervisorStatistics();
 
-            // Internships Status Chart
-            const internshipsCtx = document.getElementById('internshipsChart');
-            if (internshipsCtx) {
-                internshipsChart = new Chart(internshipsCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['Active', 'Completed', 'Pending'],
-                        datasets: [{
-                            data: [89, 156, 23],
-                            backgroundColor: [
-                                'rgba(30, 58, 138, 0.8)',
-                                'rgba(5, 150, 105, 0.8)',
-                                'rgba(245, 158, 11, 0.8)'
-                            ]
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false
-                    }
-                });
-            }
+                if (!response || !response.success) {
+                    throw new Error(response?.message || 'Failed to load statistics');
+                }
 
-            // Companies Chart
-            const companiesCtx = document.getElementById('companiesChart');
-            if (companiesCtx) {
-                companiesChart = new Chart(companiesCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Tech', 'Finance', 'Healthcare', 'Education', 'Manufacturing'],
-                        datasets: [{
-                            label: 'Companies',
-                            data: [45, 32, 28, 18, 12],
-                            backgroundColor: 'rgba(30, 58, 138, 0.8)'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        }
-                    }
-                });
-            }
+                const data = response.data || {};
+                hideAlert();
 
-            // Trends Chart
-            const trendsCtx = document.getElementById('trendsChart');
-            if (trendsCtx) {
-                trendsChart = new Chart(trendsCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                        datasets: [{
-                            label: 'Applications',
-                            data: [120, 145, 168, 189, 205, 234],
-                            backgroundColor: 'rgba(59, 130, 246, 0.8)'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        }
-                    }
-                });
+                updateSummaryCards(data.summary);
+                initializeCharts(data.charts || {});
+                renderTopStudents(data.topStudents || []);
+                renderCompanyPerformance(data.companyPerformance || []);
+            } catch (error) {
+                console.error('Failed to load supervisor reports:', error);
+                showAlert(error.message || 'Unable to load reports. Please try again.', 'error');
+            } finally {
+                isLoadingReports = false; // Reset flag
             }
         }
 
-        function exportReport() {
-            // TODO: Implement PDF export
-            alert('Export functionality will be implemented soon!');
+        function updateSummaryCards(summary = {}) {
+            document.getElementById('totalStudents').textContent = summary.totalStudents ?? 0;
+            document.getElementById('activeInternships').textContent = summary.activeInternships ?? 0;
+            document.getElementById('completedInternships').textContent = summary.completedInternships ?? 0;
+            document.getElementById('averageRating').textContent = (summary.averageRating ?? 0).toFixed(1);
+        }
+
+        function initializeCharts(charts) {
+            renderStudentProgressChart(charts.studentProgress || []);
+            renderInternshipStatusChart(charts.internshipStatus || {});
+            renderCompanyDistributionChart(charts.companyIndustries || []);
+            renderTrendsChart(charts.monthlyApplications || []);
+        }
+
+        function renderStudentProgressChart(series) {
+            const ctx = document.getElementById('studentsChart');
+            if (!ctx) return;
+            if (studentsChart) studentsChart.destroy();
+
+            studentsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: series.map(point => point.label),
+                    datasets: [{
+                        label: 'Active Students',
+                        data: series.map(point => point.value),
+                        borderColor: 'rgb(30, 58, 138)',
+                        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                        tension: 0.35,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+        }
+
+        function renderInternshipStatusChart(status) {
+            const ctx = document.getElementById('internshipsChart');
+            if (!ctx) return;
+            if (internshipsChart) internshipsChart.destroy();
+
+            const labels = ['Active', 'Completed', 'Pending'];
+            const values = [status.active || 0, status.completed || 0, status.pending || 0];
+
+            internshipsChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            'rgba(30, 58, 138, 0.85)',
+                            'rgba(5, 150, 105, 0.8)',
+                            'rgba(245, 158, 11, 0.8)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderCompanyDistributionChart(categories) {
+            const ctx = document.getElementById('companiesChart');
+            if (!ctx) return;
+            if (companiesChart) companiesChart.destroy();
+
+            companiesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: categories.map(item => item.label),
+                    datasets: [{
+                        label: 'Companies',
+                        data: categories.map(item => item.value),
+                        backgroundColor: 'rgba(30, 58, 138, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+        }
+
+        function renderTrendsChart(series) {
+            const ctx = document.getElementById('trendsChart');
+            if (!ctx) return;
+            if (trendsChart) trendsChart.destroy();
+
+            trendsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: series.map(point => point.label),
+                    datasets: [{
+                        label: 'Applications',
+                        data: series.map(point => point.value),
+                        backgroundColor: 'rgba(59, 130, 246, 0.85)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+        }
+
+        function renderTopStudents(students) {
+            const container = document.getElementById('topStudents');
+            if (!container) return;
+
+            if (!students.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-graduate"></i>
+                        <p>No student performance data available yet.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = students.map(student => `
+                <div class="list-card">
+                    <div>
+                        <strong>${student.name}</strong>
+                        <div class="list-meta">
+                            <span><i class="fas fa-university"></i> ${student.university || 'N/A'}</span>
+                        </div>
+                    </div>
+                    <div class="list-meta">
+                        <span><i class="fas fa-briefcase"></i> ${student.completedInternships} completed</span>
+                        <span><i class="fas fa-star"></i> ${Number(student.averageRating || 0).toFixed(1)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCompanyPerformance(companies) {
+            const container = document.getElementById('companyPerformance');
+            if (!container) return;
+
+            if (!companies.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-building"></i>
+                        <p>No company performance data available yet.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = companies.map(company => `
+                <div class="list-card">
+                    <div>
+                        <strong>${company.companyName}</strong>
+                    </div>
+                    <div class="list-meta">
+                        <span><i class="fas fa-briefcase"></i> ${company.activeInternships} active</span>
+                        <span><i class="fas fa-check-circle"></i> ${company.acceptedApplications} accepted</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function exportReport() {
+            try {
+                showAlert('Preparing CSV export...', 'info');
+                
+                // Get current date range
+                const dateRange = document.getElementById('dateRange');
+                const dateRangeText = dateRange.options[dateRange.selectedIndex].text;
+                
+                // Get statistics
+                const stats = {
+                    totalStudents: document.getElementById('totalStudents').textContent,
+                    activeInternships: document.getElementById('activeInternships').textContent,
+                    completedInternships: document.getElementById('completedInternships').textContent,
+                    averageRating: document.getElementById('averageRating').textContent
+                };
+                
+                // Get chart data
+                const studentsData = studentsChart ? studentsChart.data : null;
+                const internshipsData = internshipsChart ? internshipsChart.data : null;
+                const companiesData = companiesChart ? companiesChart.data : null;
+                const trendsData = trendsChart ? trendsChart.data : null;
+                
+                // Helper function to escape CSV values
+                const escapeCSV = (value) => {
+                    if (value == null) return '';
+                    const stringValue = String(value);
+                    if (stringValue.includes(',') || stringValue.includes('"') || stringValue.includes('\n')) {
+                        return `"${stringValue.replace(/"/g, '""')}"`;
+                    }
+                    return stringValue;
+                };
+                
+                // Format date
+                const formatDate = (date) => {
+                    const d = new Date(date);
+                    return d.toLocaleString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                };
+                
+                // Build CSV content
+                let csvContent = [];
+                
+                // Report Header Section
+                csvContent.push('='.repeat(80));
+                csvContent.push('REPORTS & ANALYTICS - SUPERVISOR STATISTICS');
+                csvContent.push('='.repeat(80));
+                csvContent.push('');
+                csvContent.push('Report Information:');
+                csvContent.push(`  Period: ${dateRangeText}`);
+                csvContent.push(`  Generated: ${formatDate(new Date())}`);
+                csvContent.push(`  System: TrainUp Platform`);
+                csvContent.push('');
+                csvContent.push('='.repeat(80));
+                csvContent.push('');
+                
+                // Key Metrics Section
+                csvContent.push('SECTION 1: KEY METRICS');
+                csvContent.push('-'.repeat(80));
+                csvContent.push('Metric,Value');
+                csvContent.push(`Total Students,${escapeCSV(stats.totalStudents)}`);
+                csvContent.push(`Active Internships,${escapeCSV(stats.activeInternships)}`);
+                csvContent.push(`Completed Internships,${escapeCSV(stats.completedInternships)}`);
+                csvContent.push(`Average Rating,${escapeCSV(stats.averageRating)}`);
+                csvContent.push('');
+                csvContent.push(''); // Extra empty line for spacing
+                
+                // Student Progress Chart Data
+                if (studentsData && studentsData.labels && studentsData.labels.length > 0) {
+                    csvContent.push('SECTION 2: STUDENT PROGRESS OVER TIME');
+                    csvContent.push('-'.repeat(80));
+                    csvContent.push('Chart Type: Line Chart');
+                    csvContent.push('Description: Number of active students per month');
+                    csvContent.push('');
+                    csvContent.push('Month,Active Students');
+                    
+                    const studentValues = [];
+                    studentsData.labels.forEach((label, index) => {
+                        const value = studentsData.datasets[0].data[index] || 0;
+                        studentValues.push(value);
+                        csvContent.push(`${escapeCSV(label)},${escapeCSV(value)}`);
+                    });
+                    
+                    // Add statistics
+                    if (studentValues.length > 0) {
+                        const maxValue = Math.max(...studentValues);
+                        const minValue = Math.min(...studentValues);
+                        const avgValue = (studentValues.reduce((a, b) => a + b, 0) / studentValues.length).toFixed(2);
+                        const totalValue = studentValues.reduce((a, b) => a + b, 0);
+                        
+                        csvContent.push('');
+                        csvContent.push('Statistics:');
+                        csvContent.push(`  Maximum (Peak),${maxValue}`);
+                        csvContent.push(`  Minimum (Lowest),${minValue}`);
+                        csvContent.push(`  Average,${avgValue}`);
+                        csvContent.push(`  Total Active Students,${totalValue}`);
+                        
+                        // Find peak month
+                        const peakIndex = studentValues.indexOf(maxValue);
+                        if (peakIndex >= 0) {
+                            csvContent.push(`  Peak Month,${escapeCSV(studentsData.labels[peakIndex])}`);
+                        }
+                    }
+                    csvContent.push('');
+                    csvContent.push(''); // Extra empty line for spacing
+                }
+                
+                // Internship Status Chart Data
+                if (internshipsData && internshipsData.labels && internshipsData.labels.length > 0) {
+                    csvContent.push('SECTION 3: INTERNSHIP STATUS DISTRIBUTION');
+                    csvContent.push('-'.repeat(80));
+                    csvContent.push('Chart Type: Donut Chart');
+                    csvContent.push('Description: Distribution of internships by status');
+                    csvContent.push('');
+                    csvContent.push('Status,Count,Percentage');
+                    
+                    const statusValues = [];
+                    internshipsData.labels.forEach((label, index) => {
+                        const value = internshipsData.datasets[0].data[index] || 0;
+                        statusValues.push({ label, value });
+                    });
+                    
+                    // Calculate total
+                    const total = statusValues.reduce((sum, item) => sum + item.value, 0);
+                    
+                    statusValues.forEach(item => {
+                        const percentage = total > 0 ? ((item.value / total) * 100).toFixed(2) : '0.00';
+                        csvContent.push(`${escapeCSV(item.label)},${escapeCSV(item.value)},${percentage}%`);
+                    });
+                    
+                    csvContent.push(`Total,${total},100.00%`);
+                    
+                    // Add breakdown
+                    csvContent.push('');
+                    csvContent.push('Status Breakdown:');
+                    statusValues.forEach(item => {
+                        const percentage = total > 0 ? ((item.value / total) * 100).toFixed(2) : '0.00';
+                        csvContent.push(`  ${escapeCSV(item.label)}: ${item.value} internships (${percentage}%)`);
+                    });
+                    
+                    csvContent.push('');
+                    csvContent.push(''); // Extra empty line for spacing
+                }
+                
+                // Companies Distribution Chart Data
+                if (companiesData && companiesData.labels && companiesData.labels.length > 0) {
+                    csvContent.push('SECTION 4: COMPANIES DISTRIBUTION BY INDUSTRY');
+                    csvContent.push('-'.repeat(80));
+                    csvContent.push('Chart Type: Bar Chart');
+                    csvContent.push('Description: Number of companies by industry category');
+                    csvContent.push('');
+                    csvContent.push('Industry Category,Number of Companies,Percentage');
+                    
+                    const companyValues = [];
+                    companiesData.labels.forEach((label, index) => {
+                        const value = companiesData.datasets[0].data[index] || 0;
+                        companyValues.push({ label, value });
+                    });
+                    
+                    // Calculate total
+                    const total = companyValues.reduce((sum, item) => sum + item.value, 0);
+                    
+                    // Sort by value (descending)
+                    companyValues.sort((a, b) => b.value - a.value);
+                    
+                    companyValues.forEach(item => {
+                        const percentage = total > 0 ? ((item.value / total) * 100).toFixed(2) : '0.00';
+                        csvContent.push(`${escapeCSV(item.label)},${escapeCSV(item.value)},${percentage}%`);
+                    });
+                    
+                    csvContent.push(`Total Companies,${total},100.00%`);
+                    
+                    // Add top category
+                    if (companyValues.length > 0 && companyValues[0].value > 0) {
+                        csvContent.push('');
+                        csvContent.push(`Top Industry Category: ${escapeCSV(companyValues[0].label)} with ${companyValues[0].value} companies`);
+                    }
+                    
+                    csvContent.push('');
+                    csvContent.push(''); // Extra empty line for spacing
+                }
+                
+                // Monthly Trends Chart Data
+                if (trendsData && trendsData.labels && trendsData.labels.length > 0) {
+                    csvContent.push('SECTION 5: MONTHLY APPLICATION TRENDS');
+                    csvContent.push('-'.repeat(80));
+                    csvContent.push('Chart Type: Bar Chart');
+                    csvContent.push('Description: Number of internship applications per month');
+                    csvContent.push('');
+                    csvContent.push('Month,Number of Applications');
+                    
+                    const trendValues = [];
+                    trendsData.labels.forEach((label, index) => {
+                        const value = trendsData.datasets[0].data[index] || 0;
+                        trendValues.push({ label, value });
+                    });
+                    
+                    trendValues.forEach(item => {
+                        csvContent.push(`${escapeCSV(item.label)},${escapeCSV(item.value)}`);
+                    });
+                    
+                    // Calculate statistics
+                    const total = trendValues.reduce((sum, item) => sum + item.value, 0);
+                    const maxValue = Math.max(...trendValues.map(item => item.value));
+                    const minValue = Math.min(...trendValues.map(item => item.value));
+                    const avgValue = (total / trendValues.length).toFixed(2);
+                    
+                    csvContent.push(`Total Applications,${total}`);
+                    
+                    // Add statistics
+                    csvContent.push('');
+                    csvContent.push('Statistics:');
+                    csvContent.push(`  Maximum Applications (Peak),${maxValue}`);
+                    csvContent.push(`  Minimum Applications (Lowest),${minValue}`);
+                    csvContent.push(`  Average per Month,${avgValue}`);
+                    
+                    // Find peak and lowest months
+                    const peakIndex = trendValues.findIndex(item => item.value === maxValue);
+                    const lowestIndex = trendValues.findIndex(item => item.value === minValue);
+                    
+                    if (peakIndex >= 0) {
+                        csvContent.push(`  Peak Month,${escapeCSV(trendValues[peakIndex].label)}`);
+                    }
+                    if (lowestIndex >= 0 && minValue < maxValue) {
+                        csvContent.push(`  Lowest Month,${escapeCSV(trendValues[lowestIndex].label)}`);
+                    }
+                    
+                    csvContent.push('');
+                    csvContent.push(''); // Extra empty line for spacing
+                }
+                
+                // Get top students and company performance from DOM if available
+                const topStudentsContainer = document.getElementById('topStudents');
+                if (topStudentsContainer && topStudentsContainer.querySelectorAll('.list-card').length > 0) {
+                    csvContent.push('SECTION 6: TOP PERFORMING STUDENTS');
+                    csvContent.push('-'.repeat(80));
+                    csvContent.push('Student Name,University,Completed Internships,Average Rating');
+                    topStudentsContainer.querySelectorAll('.list-card').forEach((card, index) => {
+                        const name = card.querySelector('strong')?.textContent?.trim() || '';
+                        const meta = card.querySelectorAll('.list-meta span');
+                        const university = meta[0]?.textContent?.replace(/.*university\s*/i, '').trim() || 'N/A';
+                        const completed = meta[1]?.textContent?.match(/\d+/)?.[0] || '0';
+                        const rating = meta[2]?.textContent?.match(/[\d.]+/)?.[0] || '0.0';
+                        csvContent.push(`${escapeCSV(name)},${escapeCSV(university)},${escapeCSV(completed)},${escapeCSV(rating)}`);
+                    });
+                    csvContent.push('');
+                    csvContent.push(''); // Extra empty line for spacing
+                }
+                
+                const companyPerformanceContainer = document.getElementById('companyPerformance');
+                if (companyPerformanceContainer && companyPerformanceContainer.querySelectorAll('.list-card').length > 0) {
+                    csvContent.push('SECTION 7: COMPANY PERFORMANCE SUMMARY');
+                    csvContent.push('-'.repeat(80));
+                    csvContent.push('Company Name,Active Internships,Accepted Applications');
+                    companyPerformanceContainer.querySelectorAll('.list-card').forEach(card => {
+                        const companyName = card.querySelector('strong')?.textContent?.trim() || '';
+                        const meta = card.querySelectorAll('.list-meta span');
+                        const active = meta[0]?.textContent?.match(/\d+/)?.[0] || '0';
+                        const accepted = meta[1]?.textContent?.match(/\d+/)?.[0] || '0';
+                        csvContent.push(`${escapeCSV(companyName)},${escapeCSV(active)},${escapeCSV(accepted)}`);
+                    });
+                    csvContent.push('');
+                    csvContent.push(''); // Extra empty line for spacing
+                }
+                
+                // Footer
+                csvContent.push('='.repeat(80));
+                csvContent.push('END OF REPORT');
+                csvContent.push('='.repeat(80));
+                
+                // Convert array to CSV string
+                const csvString = csvContent.join('\n');
+                
+                // Create blob and download
+                const blob = new Blob(['\ufeff' + csvString], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                
+                link.setAttribute('href', url);
+                const fileName = `Supervisor_Report_${dateRangeText.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.csv`;
+                link.setAttribute('download', fileName);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showAlert('CSV report exported successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error exporting CSV:', error);
+                showAlert('Failed to export CSV. Please try again.', 'error');
+            }
+        }
+        
+        // Make functions globally available
+        window.exportReport = exportReport;
+        window.updateReports = updateReports;
+
+        /**
+         * Load supervisor info in sidebar
+         */
+        function loadSupervisorInfo() {
+            if (!isLoggedIn()) {
+                return;
+            }
+            
+            const userData = getUserData();
+            if (!userData) {
+                return;
+            }
+            
+            const profile = userData.profile;
+            const fullName = profile ? `${profile.firstName || ''} ${profile.lastName || ''}`.trim() || 'Supervisor' : 'Supervisor';
+            const initials = profile ? getInitials(profile.firstName || 'S', profile.lastName || 'p') : 'S';
+            const email = userData.email || 'supervisor@example.com';
+            
+            const supervisorNameEl = document.getElementById('supervisorName');
+            const userEmailEl = document.getElementById('userEmail');
+            const userAvatarEl = document.getElementById('userAvatar');
+            
+            if (supervisorNameEl) supervisorNameEl.textContent = fullName;
+            if (userEmailEl) userEmailEl.textContent = email;
+            if (userAvatarEl) userAvatarEl.textContent = initials;
         }
 
         // Load reports on page load
         document.addEventListener('DOMContentLoaded', function() {
+            // Load supervisor info first
+            loadSupervisorInfo();
+            // Then load reports
             loadReports();
         });
+        
+        // Add supervisor-pages class to body for color override
+        document.body.classList.add('supervisor-pages');
     </script>
 </body>
 </html>
+
 

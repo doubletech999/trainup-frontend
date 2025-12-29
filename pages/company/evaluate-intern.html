@@ -14,6 +14,112 @@
             margin: 1.5rem 0;
         }
         
+        /* Card-based Rating System */
+        .rating-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .rating-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rating-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-color);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .rating-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .rating-card:hover::before {
+            opacity: 1;
+        }
+        
+        .rating-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .rating-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .rating-card-title {
+            flex: 1;
+        }
+        
+        .rating-card-label {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .rating-card-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .rating-card-body {
+            margin-top: 1.5rem;
+        }
+        
+        .rating-card-stars {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 0.5rem;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .rating-card-value {
+            min-width: 50px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+        }
+        
+        /* Legacy rating-item for backward compatibility */
         .rating-item {
             display: flex;
             justify-content: space-between;
@@ -104,6 +210,164 @@
             display: block;
             margin-bottom: 0.5rem;
         }
+        
+        .month-card {
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+        
+        .month-card:hover:not(.disabled) {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.05);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+        }
+        
+        .month-card.active {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.1);
+        }
+        
+        .month-card.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            background: var(--bg-secondary);
+        }
+        
+        .month-card.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .month-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .month-card.disabled .month-number {
+            color: var(--text-muted);
+        }
+        
+        .month-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .month-status {
+            font-size: 0.75rem;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            margin-top: 0.5rem;
+        }
+        
+        .month-status.available {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success-color);
+        }
+        
+        .month-status.pending {
+            background: rgba(23, 235, 86, 0.1);
+            color: #17EB56;
+        }
+        
+        .month-status.completed {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success-color);
+        }
+        
+        .evaluate-btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .evaluate-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .evaluate-btn.active:hover {
+            background: var(--primary-dark);
+        }
+        
+        .evaluate-btn.disabled {
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #monthsContainer {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 0.75rem;
+            }
+
+            .month-card {
+                padding: 1.25rem;
+            }
+
+            .month-number {
+                font-size: 1.5rem;
+            }
+
+            .rating-cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .rating-card-stars {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .rating-card-value {
+                width: 100%;
+            }
+
+            .recommendation-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #monthsContainer {
+                grid-template-columns: 1fr;
+            }
+
+            .month-card {
+                padding: 1rem;
+            }
+
+            .month-number {
+                font-size: 1.25rem;
+            }
+
+            .rating-item {
+                padding: 0.75rem;
+            }
+
+            .rating-label {
+                font-size: 0.9375rem;
+            }
+
+            .rating-stars i {
+                font-size: 1.25rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -133,6 +397,10 @@
                 <a href="create-internship.html" class="nav-item">
                     <i class="fas fa-plus-circle"></i>
                     <span>Post Internship</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
                 </a>
                 <a href="profile.html" class="nav-item">
                     <i class="fas fa-building"></i>
@@ -216,7 +484,22 @@
                     <!-- Will be populated by JavaScript -->
                 </div>
 
-                <form id="evaluationFormElement">
+                <!-- Monthly Evaluation Selection -->
+                <div class="content-section" id="monthlySelectionSection">
+                    <h2 style="margin-bottom: 1.5rem;">
+                        <i class="fas fa-calendar-alt"></i>
+                        Monthly Evaluations
+                    </h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Select a month to submit the monthly evaluation. Evaluations are open from the beginning of each month and close at the end of the month (before the start of the next month).
+                    </p>
+                    <div id="monthsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Monthly Evaluation Form -->
+                <form id="evaluationFormElement" style="display: none;">
                     <!-- Overall Rating Summary -->
                     <div class="evaluation-summary">
                         <div style="text-align: center;">
@@ -229,7 +512,7 @@
                                 <i class="far fa-star" data-rating="overall" data-value="4"></i>
                                 <i class="far fa-star" data-rating="overall" data-value="5"></i>
                             </div>
-                            <p style="opacity: 0.9; margin-top: 1rem; font-size: 0.875rem;">Click stars to rate overall performance</p>
+                            <p style="opacity: 0.9; margin-top: 1rem; font-size: 0.875rem;">Calculated automatically from individual ratings</p>
                         </div>
                     </div>
 
@@ -240,124 +523,154 @@
                             Performance Criteria
                         </h2>
 
-                        <div class="rating-container">
-                            <!-- Technical Skills -->
-                            <div class="rating-item">
-                                <div>
-                                    <div class="rating-label">
-                                        <i class="fas fa-code"></i> Technical Skills
+                        <div class="rating-cards-container">
+                            <!-- Technical Skills Card -->
+                            <div class="rating-card">
+                                <div class="rating-card-header">
+                                    <div class="rating-card-icon">
+                                        <i class="fas fa-code"></i>
                                     </div>
-                                    <small style="color: var(--text-secondary);">Proficiency in required technical competencies</small>
+                                    <div class="rating-card-title">
+                                        <div class="rating-card-label">Technical Skills</div>
+                                        <div class="rating-card-description">Proficiency in required technical competencies</div>
+                                    </div>
                                 </div>
-                                <div style="display: flex; align-items: center; gap: 1rem;">
-                                    <div class="rating-stars" data-rating="technical">
-                                        <i class="far fa-star" data-value="1"></i>
-                                        <i class="far fa-star" data-value="2"></i>
-                                        <i class="far fa-star" data-value="3"></i>
-                                        <i class="far fa-star" data-value="4"></i>
-                                        <i class="far fa-star" data-value="5"></i>
+                                <div class="rating-card-body">
+                                    <div class="rating-card-stars">
+                                        <div class="rating-stars" data-rating="technical">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                        </div>
+                                        <div class="rating-card-value" id="technicalValue">-</div>
                                     </div>
-                                    <div class="rating-value" id="technicalValue">-</div>
-                                </div>
-                            </div>
-
-                            <!-- Communication -->
-                            <div class="rating-item">
-                                <div>
-                                    <div class="rating-label">
-                                        <i class="fas fa-comments"></i> Communication
-                                    </div>
-                                    <small style="color: var(--text-secondary);">Verbal and written communication effectiveness</small>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 1rem;">
-                                    <div class="rating-stars" data-rating="communication">
-                                        <i class="far fa-star" data-value="1"></i>
-                                        <i class="far fa-star" data-value="2"></i>
-                                        <i class="far fa-star" data-value="3"></i>
-                                        <i class="far fa-star" data-value="4"></i>
-                                        <i class="far fa-star" data-value="5"></i>
-                                    </div>
-                                    <div class="rating-value" id="communicationValue">-</div>
                                 </div>
                             </div>
 
-                            <!-- Professionalism -->
-                            <div class="rating-item">
-                                <div>
-                                    <div class="rating-label">
-                                        <i class="fas fa-user-tie"></i> Professionalism
+                            <!-- Communication Card -->
+                            <div class="rating-card">
+                                <div class="rating-card-header">
+                                    <div class="rating-card-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                                        <i class="fas fa-comments"></i>
                                     </div>
-                                    <small style="color: var(--text-secondary);">Professional attitude and workplace behavior</small>
+                                    <div class="rating-card-title">
+                                        <div class="rating-card-label">Communication</div>
+                                        <div class="rating-card-description">Verbal and written communication effectiveness</div>
+                                    </div>
                                 </div>
-                                <div style="display: flex; align-items: center; gap: 1rem;">
-                                    <div class="rating-stars" data-rating="professionalism">
-                                        <i class="far fa-star" data-value="1"></i>
-                                        <i class="far fa-star" data-value="2"></i>
-                                        <i class="far fa-star" data-value="3"></i>
-                                        <i class="far fa-star" data-value="4"></i>
-                                        <i class="far fa-star" data-value="5"></i>
+                                <div class="rating-card-body">
+                                    <div class="rating-card-stars">
+                                        <div class="rating-stars" data-rating="communication">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                        </div>
+                                        <div class="rating-card-value" id="communicationValue">-</div>
                                     </div>
-                                    <div class="rating-value" id="professionalismValue">-</div>
-                                </div>
-                            </div>
-
-                            <!-- Work Ethic -->
-                            <div class="rating-item">
-                                <div>
-                                    <div class="rating-label">
-                                        <i class="fas fa-briefcase"></i> Work Ethic
-                                    </div>
-                                    <small style="color: var(--text-secondary);">Dedication, reliability, and commitment</small>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 1rem;">
-                                    <div class="rating-stars" data-rating="workEthic">
-                                        <i class="far fa-star" data-value="1"></i>
-                                        <i class="far fa-star" data-value="2"></i>
-                                        <i class="far fa-star" data-value="3"></i>
-                                        <i class="far fa-star" data-value="4"></i>
-                                        <i class="far fa-star" data-value="5"></i>
-                                    </div>
-                                    <div class="rating-value" id="workEthicValue">-</div>
                                 </div>
                             </div>
 
-                            <!-- Teamwork -->
-                            <div class="rating-item">
-                                <div>
-                                    <div class="rating-label">
-                                        <i class="fas fa-users"></i> Teamwork
+                            <!-- Professionalism Card -->
+                            <div class="rating-card">
+                                <div class="rating-card-header">
+                                    <div class="rating-card-icon" style="background: linear-gradient(135deg, #17EB56 0%, #14D14A 100%);">
+                                        <i class="fas fa-user-tie"></i>
                                     </div>
-                                    <small style="color: var(--text-secondary);">Collaboration and team contribution</small>
+                                    <div class="rating-card-title">
+                                        <div class="rating-card-label">Professionalism</div>
+                                        <div class="rating-card-description">Professional attitude and workplace behavior</div>
+                                    </div>
                                 </div>
-                                <div style="display: flex; align-items: center; gap: 1rem;">
-                                    <div class="rating-stars" data-rating="teamwork">
-                                        <i class="far fa-star" data-value="1"></i>
-                                        <i class="far fa-star" data-value="2"></i>
-                                        <i class="far fa-star" data-value="3"></i>
-                                        <i class="far fa-star" data-value="4"></i>
-                                        <i class="far fa-star" data-value="5"></i>
+                                <div class="rating-card-body">
+                                    <div class="rating-card-stars">
+                                        <div class="rating-stars" data-rating="professionalism">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                        </div>
+                                        <div class="rating-card-value" id="professionalismValue">-</div>
                                     </div>
-                                    <div class="rating-value" id="teamworkValue">-</div>
                                 </div>
                             </div>
 
-                            <!-- Problem Solving -->
-                            <div class="rating-item">
-                                <div>
-                                    <div class="rating-label">
-                                        <i class="fas fa-lightbulb"></i> Problem Solving
+                            <!-- Work Ethic Card -->
+                            <div class="rating-card">
+                                <div class="rating-card-header">
+                                    <div class="rating-card-icon" style="background: linear-gradient(135deg, #17EB56 0%, #14D14A 100%);">
+                                        <i class="fas fa-briefcase"></i>
                                     </div>
-                                    <small style="color: var(--text-secondary);">Critical thinking and solution development</small>
+                                    <div class="rating-card-title">
+                                        <div class="rating-card-label">Work Ethic</div>
+                                        <div class="rating-card-description">Dedication, reliability, and commitment</div>
+                                    </div>
                                 </div>
-                                <div style="display: flex; align-items: center; gap: 1rem;">
-                                    <div class="rating-stars" data-rating="problemSolving">
-                                        <i class="far fa-star" data-value="1"></i>
-                                        <i class="far fa-star" data-value="2"></i>
-                                        <i class="far fa-star" data-value="3"></i>
-                                        <i class="far fa-star" data-value="4"></i>
-                                        <i class="far fa-star" data-value="5"></i>
+                                <div class="rating-card-body">
+                                    <div class="rating-card-stars">
+                                        <div class="rating-stars" data-rating="workEthic">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                        </div>
+                                        <div class="rating-card-value" id="workEthicValue">-</div>
                                     </div>
-                                    <div class="rating-value" id="problemSolvingValue">-</div>
+                                </div>
+                            </div>
+
+                            <!-- Soft Skills Card (Teamwork) -->
+                            <div class="rating-card">
+                                <div class="rating-card-header">
+                                    <div class="rating-card-icon" style="background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="rating-card-title">
+                                        <div class="rating-card-label">Soft Skills</div>
+                                        <div class="rating-card-description">Collaboration and team contribution</div>
+                                    </div>
+                                </div>
+                                <div class="rating-card-body">
+                                    <div class="rating-card-stars">
+                                        <div class="rating-stars" data-rating="teamwork">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                        </div>
+                                        <div class="rating-card-value" id="teamworkValue">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Problem Solving Card -->
+                            <div class="rating-card">
+                                <div class="rating-card-header">
+                                    <div class="rating-card-icon" style="background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div class="rating-card-title">
+                                        <div class="rating-card-label">Problem Solving</div>
+                                        <div class="rating-card-description">Critical thinking and solution development</div>
+                                    </div>
+                                </div>
+                                <div class="rating-card-body">
+                                    <div class="rating-card-stars">
+                                        <div class="rating-stars" data-rating="problemSolving">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                        </div>
+                                        <div class="rating-card-value" id="problemSolvingValue">-</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -409,6 +722,46 @@
                         </div>
                     </div>
 
+                    <!-- Attendance (for monthly evaluations) -->
+                    <div class="content-section" id="attendanceSection" style="display: none;">
+                        <h2 style="margin-bottom: 1.5rem;">
+                            <i class="fas fa-calendar-check"></i>
+                            Attendance & Performance
+                        </h2>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="attendanceDays">
+                                    <i class="fas fa-user-check"></i>
+                                    Attendance Days *
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="attendanceDays" 
+                                    min="0"
+                                    placeholder="e.g., 18"
+                                    required
+                                >
+                                <span class="error-message" id="attendanceDaysError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="totalWorkingDays">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Total Working Days *
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="totalWorkingDays" 
+                                    min="1"
+                                    placeholder="e.g., 20"
+                                    required
+                                >
+                                <span class="error-message" id="totalWorkingDaysError"></span>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Achievements & Projects -->
                     <div class="content-section">
                         <h2 style="margin-bottom: 1.5rem;">
@@ -419,7 +772,7 @@
                         <div class="form-group">
                             <label for="keyAchievements">
                                 <i class="fas fa-star"></i>
-                                Key Achievements
+                                Key Achievements / Tasks Completed
                             </label>
                             <textarea 
                                 id="keyAchievements" 
@@ -431,7 +784,7 @@
                         <div class="form-group">
                             <label for="projectsCompleted">
                                 <i class="fas fa-tasks"></i>
-                                Projects Completed
+                                Projects Involved
                             </label>
                             <textarea 
                                 id="projectsCompleted" 
@@ -441,8 +794,8 @@
                         </div>
                     </div>
 
-                    <!-- Recommendation -->
-                    <div class="content-section">
+                    <!-- Recommendation (only for final evaluation) -->
+                    <div class="content-section" id="recommendationSection">
                         <h2 style="margin-bottom: 1.5rem;">
                             <i class="fas fa-handshake"></i>
                             Recommendation
@@ -463,13 +816,13 @@
                             </div>
                         </div>
 
-                        <input type="hidden" id="wouldRecommend" required>
+                        <input type="hidden" id="wouldRecommend">
                         <span class="error-message" id="wouldRecommendError"></span>
 
                         <div class="form-group" style="margin-top: 1.5rem;">
                             <label for="recommendationComments">
                                 <i class="fas fa-comment-dots"></i>
-                                Recommendation Details (Optional)
+                                Recommendation Details
                             </label>
                             <textarea 
                                 id="recommendationComments" 
@@ -479,8 +832,8 @@
                         </div>
                     </div>
 
-                    <!-- Future Opportunities -->
-                    <div class="content-section">
+                    <!-- Future Opportunities (only for final evaluation) -->
+                    <div class="content-section" id="futureOpportunitiesSection">
                         <h2 style="margin-bottom: 1.5rem;">
                             <i class="fas fa-rocket"></i>
                             Future Opportunities
@@ -494,6 +847,10 @@
 
                     <!-- Form Actions -->
                     <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--border-color);">
+                        <button type="button" class="btn btn-outline" onclick="backToMonthSelection()" id="backToMonthsBtn" style="display: none;">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Months
+                        </button>
                         <a href="applications.html" class="btn btn-outline">
                             <i class="fas fa-times"></i>
                             Cancel
@@ -501,7 +858,7 @@
                         <button type="submit" class="btn btn-primary" id="submitBtn">
                             <span id="submitBtnText">
                                 <i class="fas fa-paper-plane"></i>
-                                Submit Evaluation
+                                <span id="submitBtnLabel">Submit Evaluation</span>
                             </span>
                             <span id="submitBtnLoader" class="loader" style="display: none;"></span>
                         </button>
@@ -512,10 +869,15 @@
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/company-evaluate-intern.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/company/evaluate-intern.js"></script>
+    <script>
+        // Add company-pages class to body for color override
+        document.body.classList.add('company-pages');
+    </script>
 </body>
 </html>
+

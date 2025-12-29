@@ -11,6 +11,229 @@
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Enhanced Filter Tabs */
+        .filter-tabs-enhanced {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab-enhanced {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-tab-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .filter-tab-enhanced:hover::before {
+            left: 100%;
+        }
+        
+        .filter-tab-enhanced:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(73, 108, 235, 0.15);
+        }
+        
+        .filter-tab-enhanced.active {
+            background: linear-gradient(135deg, #496CEB 0%, #3A5BD9 100%);
+            border-color: #496CEB;
+            color: white;
+            box-shadow: 0 4px 16px rgba(73, 108, 235, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .filter-tab-enhanced.active i {
+            color: white;
+        }
+        
+        .filter-tab-enhanced i {
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-count {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 0.25rem 0.625rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            min-width: 24px;
+            text-align: center;
+        }
+        
+        .filter-tab-enhanced.active .filter-count {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        /* Enhanced Internship Cards */
+        .internship-card {
+            border: none;
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--bg-card);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+        
+        .internship-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #496CEB 0%, #3A5BD9 100%);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .internship-card:hover {
+            box-shadow: 0 8px 24px rgba(73, 108, 235, 0.15);
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+        }
+        
+        .internship-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .internship-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .company-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, #496CEB 0%, #3A5BD9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(73, 108, 235, 0.25);
+        }
+        
+        .internship-title {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .internship-title h3 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .company-name {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .company-name::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        /* Status Badge Enhancement */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-badge.submitted {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            color: #92400E;
+        }
+        
+        .status-badge.active {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            color: #065F46;
+        }
+        
+        .status-badge.completed {
+            background: linear-gradient(135deg, #E9D5FF 0%, #DDD6FE 100%);
+            color: #6B21A8;
+        }
+        
+        .status-badge.rejected {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            color: #991B1B;
+        }
+        
+        .status-badge.archived {
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+            color: #4B5563;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .filter-tab-enhanced {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .internship-header {
+                flex-direction: column;
+            }
+            
+            .company-logo {
+                width: 56px;
+                height: 56px;
+                font-size: 1.25rem;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="dashboard-container">
@@ -30,15 +253,23 @@
                 </a>
                 <a href="companies.html" class="nav-item">
                     <i class="fas fa-building"></i>
-                    <span>Verify Companies</span>
+                    <span>Companies</span>
                 </a>
                 <a href="internships.html" class="nav-item active">
                     <i class="fas fa-briefcase"></i>
                     <span>Review Internships</span>
                 </a>
+                <a href="applications.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Review Applications</span>
+                </a>
                 <a href="students.html" class="nav-item">
                     <i class="fas fa-user-graduate"></i>
                     <span>Monitor Students</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
                 </a>
                 <a href="reports.html" class="nav-item">
                     <i class="fas fa-chart-bar"></i>
@@ -105,10 +336,95 @@
             <!-- Alert Messages -->
             <div id="alertMessage" class="alert" style="display: none;"></div>
 
+            <!-- Statistics Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #496CEB 0%, #3A5BD9 100%); color: white; border: none;">
+                    <div class="stat-card-icon" style="background: rgba(255, 255, 255, 0.2);">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-card-value" id="statTotal">0</div>
+                        <div class="stat-card-label">Total Internships</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: white; border: none;">
+                    <div class="stat-card-icon" style="background: rgba(255, 255, 255, 0.2);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-card-value" id="statPending">0</div>
+                        <div class="stat-card-label">Pending Review</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: white; border: none;">
+                    <div class="stat-card-icon" style="background: rgba(255, 255, 255, 0.2);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-card-value" id="statActive">0</div>
+                        <div class="stat-card-label">Active</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card" style="background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%); color: white; border: none;">
+                    <div class="stat-card-icon" style="background: rgba(255, 255, 255, 0.2);">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <div class="stat-card-content">
+                        <div class="stat-card-value" id="statCompleted">0</div>
+                        <div class="stat-card-label">Completed</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Internships List -->
             <div class="content-section">
-                <div class="section-header">
-                    <h2>Pending Internships (<span id="internshipsCount">0</span>)</h2>
+                <div class="section-header" style="margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-briefcase" style="color: var(--primary-color); margin-right: 0.75rem;"></i>
+                            Review Internships
+                        </h2>
+                        <p style="color: var(--text-secondary); margin: 0;">
+                            <span id="internshipsCount">0</span> internship<span id="internshipsCountPlural">s</span> found
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Filter Tabs - Enhanced Design -->
+                <div class="filter-tabs-enhanced" style="display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; padding: 0.5rem; background: var(--bg-secondary); border-radius: var(--radius-lg);">
+                    <button class="filter-tab-enhanced active" data-status="all" onclick="filterInternships('all')">
+                        <i class="fas fa-list"></i>
+                        <span>All</span>
+                        <span class="filter-count" id="countAll">0</span>
+                    </button>
+                    <button class="filter-tab-enhanced" data-status="pending_review" onclick="filterInternships('pending_review')">
+                        <i class="fas fa-clock"></i>
+                        <span>Pending Review</span>
+                        <span class="filter-count" id="countPending">0</span>
+                    </button>
+                    <button class="filter-tab-enhanced" data-status="active" onclick="filterInternships('active')">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Active</span>
+                        <span class="filter-count" id="countActive">0</span>
+                    </button>
+                    <button class="filter-tab-enhanced" data-status="completed" onclick="filterInternships('completed')">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>Completed</span>
+                        <span class="filter-count" id="countCompleted">0</span>
+                    </button>
+                    <button class="filter-tab-enhanced" data-status="rejected" onclick="filterInternships('rejected')">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Rejected</span>
+                        <span class="filter-count" id="countRejected">0</span>
+                    </button>
+                    <button class="filter-tab-enhanced" data-status="archived" onclick="filterInternships('archived')">
+                        <i class="fas fa-archive"></i>
+                        <span>Archived</span>
+                        <span class="filter-count" id="countArchived">0</span>
+                    </button>
                 </div>
                 
                 <div id="internshipsList">
@@ -138,13 +454,15 @@
                 <div class="form-group" style="margin-top: 1.5rem;">
                     <label for="reviewNotes">
                         <i class="fas fa-comment"></i>
-                        Review Notes (Optional)
+                        Review Notes
                     </label>
                     <textarea 
                         id="reviewNotes" 
                         rows="4"
                         placeholder="Add notes or feedback about this internship (will be shared with company if rejected)..."
+                        oninput="clearFieldError('reviewNotes')"
                     ></textarea>
+                    <span class="error-message" id="reviewNotesError" style="display: none; color: var(--danger-color); font-size: 0.875rem; margin-top: 0.5rem;"></span>
                 </div>
             </div>
 
@@ -165,11 +483,16 @@
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/global-actions.js"></script>
-    <script src="../../js/supervisor-internships.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/supervisor/internships.js"></script>
+    <script>
+        // Add supervisor-pages class to body for color override
+        document.body.classList.add('supervisor-pages');
+    </script>
 </body>
 </html>
+

@@ -75,13 +75,12 @@
                     </div>
                     <p>Manage and monitor the entire TrainUp platform</p>
                 </div>
-                <div class="notifications-header">
+                <div class="page-actions">
                     <div class="notification-icon-wrapper" onclick="goToNotificationsPage()">
                         <i class="fas fa-bell"></i>
                         <span class="notification-badge hidden" id="notificationBadge">0</span>
                     </div>
-                    <button class="btn btn-outline" onclick="refreshDashboard()">
-                        <i class="fas fa-sync-alt"></i>
+                    <button class="btn btn-primary" id="adminRefreshBtn" onclick="refreshAdminDashboard()">
                         Refresh
                     </button>
                 </div>
@@ -155,8 +154,8 @@
             <!-- Internships Stats -->
             <div class="stats-grid" style="margin-top: 1.5rem;">
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1);">
-                        <i class="fas fa-briefcase" style="color: #8b5cf6;"></i>
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1);">
+                        <i class="fas fa-briefcase" style="color: #F59E0B;"></i>
                     </div>
                     <div class="stat-content">
                         <div class="stat-value" id="totalInternships">0</div>
@@ -234,7 +233,6 @@
                 <div class="section-header">
                     <h2>Recent Activities</h2>
                     <button class="btn btn-outline btn-sm" onclick="loadActivities()">
-                        <i class="fas fa-sync-alt"></i>
                         Refresh
                     </button>
                 </div>
@@ -349,11 +347,13 @@
     </style>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/global-actions.js"></script>
-    <script src="../../js/admin-dashboard.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/admin/dashboard.js"></script>
 </body>
 </html>
+
+

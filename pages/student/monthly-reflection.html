@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Reflection - TrainUp</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .reflection-form {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .reflection-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .reflection-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .month-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+        
+        .reflection-content {
+            line-height: 1.6;
+        }
+        
+        .reflection-field {
+            margin-bottom: 1rem;
+        }
+        
+        .reflection-field-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .reflection-field-value {
+            color: var(--text-secondary);
+            padding: 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            min-height: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    TrainUp
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="internships.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Browse Internships</span>
+                </a>
+                <a href="my-applications.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>My Applications</span>
+                </a>
+                <a href="evaluations.html" class="nav-item">
+                    <i class="fas fa-star"></i>
+                    <span>My Evaluations</span>
+                </a>
+                <a href="monthly-reflection.html" class="nav-item active">
+                    <i class="fas fa-book-open"></i>
+                    <span>Monthly Reflection</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-info">
+                        <h4 id="userName">Student</h4>
+                        <p id="userEmail">student@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1><i class="fas fa-book-open"></i> Monthly Reflection</h1>
+                    <p>Document your monthly learning journey and achievements</p>
+                </div>
+            </div>
+
+            <!-- Application Selector -->
+            <div class="content-section">
+                <div class="form-group">
+                    <label for="applicationSelect">
+                        <i class="fas fa-briefcase"></i>
+                        Select Internship Application
+                    </label>
+                    <select id="applicationSelect" onchange="loadApplicationReflections()">
+                        <option value="">-- Select an internship --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Current Reflection Form -->
+            <div class="content-section" id="reflectionFormSection" style="display: none;">
+                <div class="section-header">
+                    <h2 id="formTitle">Write Your Monthly Reflection</h2>
+                </div>
+
+                <form id="reflectionForm" class="reflection-form" onsubmit="handleSubmitReflection(event)">
+                    <input type="hidden" id="applicationId">
+                    <input type="hidden" id="monthNumber">
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-heading"></i> Topic Title</h3>
+                        <div class="form-group">
+                            <label for="topicTitle">What project or topic did you focus on this month? *</label>
+                            <input 
+                                type="text" 
+                                id="topicTitle" 
+                                placeholder="e.g., Building REST API with Spring Boot"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-tasks"></i> What I Did</h3>
+                        <div class="form-group">
+                            <label for="whatIDid">Describe what you accomplished this month *</label>
+                            <textarea 
+                                id="whatIDid" 
+                                rows="6"
+                                placeholder="Write about the tasks, projects, and work you completed..."
+                                required
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-list-check"></i> Key Tasks (Optional)</h3>
+                        <div class="form-group">
+                            <label for="keyTasks">List the main tasks you completed</label>
+                            <textarea 
+                                id="keyTasks" 
+                                rows="4"
+                                placeholder="• Task 1&#10;• Task 2&#10;• Task 3"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-tools"></i> Tools & Technologies Used (Optional)</h3>
+                        <div class="form-group">
+                            <label for="toolsAndTechnologies">List the technologies, tools, or frameworks you used</label>
+                            <input 
+                                type="text" 
+                                id="toolsAndTechnologies" 
+                                placeholder="e.g., Java, Spring Boot, MongoDB, Docker, Git"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-lightbulb"></i> Challenges & Solutions (Optional)</h3>
+                        <div class="form-group">
+                            <label for="challengesAndSolutions">Describe challenges you faced and how you solved them</label>
+                            <textarea 
+                                id="challengesAndSolutions" 
+                                rows="5"
+                                placeholder="Challenge: ...&#10;Solution: ..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-graduation-cap"></i> What I Learned (Optional)</h3>
+                        <div class="form-group">
+                            <label for="whatILearned">Share your key learnings and insights</label>
+                            <textarea 
+                                id="whatILearned" 
+                                rows="5"
+                                placeholder="I learned how to..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                        <button type="button" class="btn btn-outline" onclick="cancelReflection()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span id="submitBtnText">Save Reflection</span>
+                            <span id="submitBtnLoader" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Saving...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Previous Reflections -->
+            <div class="content-section" id="previousReflectionsSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Previous Reflections</h2>
+                </div>
+                
+                <div id="previousReflectionsList"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/student/monthly-reflection.js"></script>
+</body>
+</html>
+

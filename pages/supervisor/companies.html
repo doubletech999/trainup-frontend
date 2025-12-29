@@ -30,15 +30,23 @@
                 </a>
                 <a href="companies.html" class="nav-item active">
                     <i class="fas fa-building"></i>
-                    <span>Verify Companies</span>
+                    <span>Companies</span>
                 </a>
                 <a href="internships.html" class="nav-item">
                     <i class="fas fa-briefcase"></i>
                     <span>Review Internships</span>
                 </a>
+                <a href="applications.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Review Applications</span>
+                </a>
                 <a href="students.html" class="nav-item">
                     <i class="fas fa-user-graduate"></i>
                     <span>Monitor Students</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
                 </a>
                 <a href="reports.html" class="nav-item">
                     <i class="fas fa-chart-bar"></i>
@@ -70,10 +78,10 @@
             <div class="page-header">
                 <div>
                     <h1>
-                        <span>Verify Companies</span>
+                        <span>Companies</span>
                         <i class="fas fa-building"></i>
                     </h1>
-                    <p>Review and verify company registrations for legitimacy</p>
+                    <p>Browse all companies by industry and specialization</p>
                 </div>
                 <div class="notifications-header">
                     <div class="notification-icon-wrapper" onclick="goToNotificationsPage()">
@@ -105,10 +113,24 @@
             <!-- Alert Messages -->
             <div id="alertMessage" class="alert" style="display: none;"></div>
 
-            <!-- Companies List -->
+            <!-- Filter Section -->
             <div class="content-section">
-                <div class="section-header">
-                    <h2>Pending Companies (<span id="companiesCount">0</span>)</h2>
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h2>All Companies (<span id="companiesCount">0</span>)</h2>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <label for="industryFilter" style="font-weight: 600;">Industry:</label>
+                            <select id="industryFilter" class="form-control" style="min-width: 200px;" onchange="filterCompanies()">
+                                <option value="all">All Industries</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <label for="searchCompany" style="font-weight: 600;">Search:</label>
+                            <input type="text" id="searchCompany" class="form-control" placeholder="Search by name, email..." style="min-width: 250px;" onkeyup="filterCompanies()">
+                        </div>
+                    </div>
                 </div>
                 
                 <div id="companiesList">
@@ -140,24 +162,21 @@
                 <button class="btn btn-outline" onclick="closeCompanyModal()">
                     Close
                 </button>
-                <button class="btn btn-outline" id="rejectBtn" style="border-color: var(--danger-color); color: var(--danger-color);">
-                    <i class="fas fa-times"></i>
-                    Reject
-                </button>
-                <button class="btn btn-primary" id="approveBtn">
-                    <i class="fas fa-check"></i>
-                    Approve & Verify
-                </button>
             </div>
         </div>
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/global-actions.js"></script>
-    <script src="../../js/supervisor-companies.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/supervisor/companies.js"></script>
+    <script>
+        // Add supervisor-pages class to body for color override
+        document.body.classList.add('supervisor-pages');
+    </script>
 </body>
 </html>
+

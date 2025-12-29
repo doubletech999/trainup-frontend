@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TrainUp</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/auth.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .user-type-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .user-type-card {
+            padding: 1.75rem 2rem;
+            border: none;
+            border-radius: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1.5rem;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Student Card - Blue */
+        .user-type-card[data-type="STUDENT"] {
+            background: #2563EB;
+            color: white;
+        }
+        
+        .user-type-card[data-type="STUDENT"]:hover {
+            background: #1D4ED8;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        /* Company Card - Green */
+        .user-type-card[data-type="COMPANY"] {
+            background: #10B981;
+            color: white;
+        }
+        
+        .user-type-card[data-type="COMPANY"]:hover {
+            background: #059669;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Supervisor Card - Blue */
+        .user-type-card[data-type="SUPERVISOR"] {
+            background: #496CEB;
+            color: white;
+        }
+        
+        .user-type-card[data-type="SUPERVISOR"]:hover {
+            background: #3A5BD9;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(73, 108, 235, 0.3);
+        }
+        
+        .user-type-card.active {
+            transform: scale(1.02);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .user-type-card i {
+            font-size: 2.5rem;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .user-type-card:hover i {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-type-card.active i {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+        }
+
+        .user-type-card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+            flex: 1;
+        }
+
+        .user-type-card h3 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: white;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .user-type-card p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-section {
+            display: none;
+        }
+        
+        .profile-section.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .user-type-card {
+                padding: 1.5rem 1.5rem;
+            }
+            
+            .user-type-card i {
+                width: 64px;
+                height: 64px;
+                font-size: 2rem;
+            }
+            
+            .user-type-card h3 {
+                font-size: 1.25rem;
+            }
+            
+            .user-type-card p {
+                font-size: 0.9375rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding">
+            <div class="branding-content">
+                <h1 class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    TrainUp
+                </h1>
+                <h2 class="hero-title">Empowering Internships for the Future</h2>
+                <p class="join-text">Join thousands of students and companies</p>
+            </div>
+        </div>
+
+        <!-- Right Side - Register Form -->
+        <div class="auth-form-container">
+            <div class="auth-form-wrapper">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join TrainUp and start your journey</p>
+
+                <!-- Alert Messages -->
+                <div id="alertMessage" class="alert" style="display: none;"></div>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <!-- Step 1: Choose User Type -->
+                    <div id="step1" class="form-step">
+                        <p style="margin-bottom: 1.5rem; text-align: center; color: #1F2937; font-weight: 600; font-size: 1.125rem;">
+                            I am a...
+                        </p>
+                        
+                        <div class="user-type-selector">
+                            <div class="user-type-card" data-type="STUDENT" onclick="selectUserType('STUDENT')">
+                                <i class="fas fa-user-graduate"></i>
+                                <div class="user-type-card-content">
+                                <h3>Student</h3>
+                                <p>Looking for internships</p>
+                                </div>
+                            </div>
+
+                            <div class="user-type-card" data-type="COMPANY" onclick="selectUserType('COMPANY')">
+                                <i class="fas fa-building"></i>
+                                <div class="user-type-card-content">
+                                <h3>Company</h3>
+                                <p>Hiring interns</p>
+                                </div>
+                            </div>
+
+                            <div class="user-type-card" data-type="SUPERVISOR" onclick="selectUserType('SUPERVISOR')">
+                                <i class="fas fa-user-tie"></i>
+                                <div class="user-type-card-content">
+                                <h3>Supervisor</h3>
+                                <p>Academic supervision</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="userType" name="userType">
+                        <span class="error-message" id="userTypeError"></span>
+                    </div>
+
+                    <!-- Step 2: Email & Password -->
+                    <div id="step2" class="form-step" style="display: none;">
+                        <!-- Email Field -->
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Email Address *
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Password *
+                            </label>
+                            <div class="password-input">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="Create a password (8+ characters)"
+                                    minlength="8"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="toggleIcon"></i>
+                                </button>
+                            </div>
+                            <div class="password-requirements" id="passwordRequirements">
+                                <small>Password must contain:</small>
+                                <ul>
+                                    <li id="req-length" class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>8+ characters (8 more characters)</span>
+                                    </li>
+                                    <li id="req-uppercase" class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>One uppercase letter (A-Z)</span>
+                                    </li>
+                                    <li id="req-lowercase" class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>One lowercase letter (a-z)</span>
+                                    </li>
+                                    <li id="req-number" class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>One number (0-9)</span>
+                                    </li>
+                                    <li id="req-special" class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>One special character (!@#$%^&*()_+-=[]{}|;:,.<>?)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                <i class="fas fa-lock"></i>
+                                Confirm Password *
+                            </label>
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                name="confirmPassword" 
+                                placeholder="Confirm your password"
+                                required
+                            >
+                            <span class="error-message" id="confirmPasswordError"></span>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button type="button" class="btn btn-back" onclick="goToStep(1)" style="flex: 1;">
+                                ← Back
+                            </button>
+                            <button type="button" class="btn btn-next" onclick="goToStep(3)" style="flex: 2;">
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Profile Information -->
+                    <div id="step3" class="form-step" style="display: none;">
+                        <!-- Student Profile -->
+                        <div id="studentProfile" class="profile-section">
+                            <div class="form-group">
+                                <label for="firstName">
+                                    <i class="fas fa-user"></i>
+                                    First Name *
+                                </label>
+                                <input type="text" id="firstName" placeholder="Enter your first name">
+                                <span class="error-message" id="firstNameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">
+                                    <i class="fas fa-user"></i>
+                                    Last Name *
+                                </label>
+                                <input type="text" id="lastName" placeholder="Enter your last name">
+                                <span class="error-message" id="lastNameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentId">
+                                    <i class="fas fa-id-card"></i>
+                                    Student ID *
+                                </label>
+                                <input type="text" id="studentId" placeholder="e.g., 2211024">
+                                <span class="error-message" id="studentIdError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="university">
+                                    <i class="fas fa-university"></i>
+                                    University *
+                                </label>
+                                <select id="university">
+                                    <option value="">Select University</option>
+                                    <option value="Al-Quds University">Al-Quds University</option>
+                                    <option value="Al-Quds University (Bard College)">Al-Quds University (Bard College)</option>
+                                </select>
+                                <span class="error-message" id="universityError"></span>
+                            </div>
+
+                            <div class="form-group" id="facultyGroup" style="display: none;">
+                                <label for="faculty">
+                                    <i class="fas fa-building"></i>
+                                    Faculty *
+                                </label>
+                                <select id="faculty">
+                                    <option value="">Select Faculty</option>
+                                </select>
+                                <span class="error-message" id="facultyError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="major">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    Major *
+                                </label>
+                                <select id="major" disabled>
+                                    <option value="">Select Faculty first</option>
+                                </select>
+                                <span class="error-message" id="majorError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="yearOfStudy">
+                                    <i class="fas fa-calendar"></i>
+                                    Year of Study
+                                </label>
+                                <select id="yearOfStudy">
+                                    <option value="">Select Year</option>
+                                    <option value="1">Year 1</option>
+                                    <option value="2">Year 2</option>
+                                    <option value="3">Year 3</option>
+                                    <option value="4">Year 4</option>
+                                    <option value="5">Year 5+</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="grade">
+                                    <i class="fas fa-chart-line"></i>
+                                    Grade (out of 100)
+                                </label>
+                                <input type="number" id="grade" step="0.01" min="0" max="100" placeholder="e.g., 85.5">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentPhone">
+                                    <i class="fas fa-phone"></i>
+                                    Phone Number
+                                </label>
+                                <input type="tel" id="studentPhone" placeholder="+970599123456">
+                            </div>
+                        </div>
+
+                        <!-- Company Profile -->
+                        <div id="companyProfile" class="profile-section">
+                            <div class="form-group">
+                                <label for="companyName">
+                                    <i class="fas fa-building"></i>
+                                    Company Name *
+                                </label>
+                                <input type="text" id="companyName" placeholder="Enter company name">
+                                <span class="error-message" id="companyNameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="industry">
+                                    <i class="fas fa-industry"></i>
+                                    Industry *
+                                </label>
+                                <select id="industry">
+                                    <option value="">Select Industry</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Manufacturing">Manufacturing</option>
+                                    <option value="Retail">Retail</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="error-message" id="industryError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="companySize">
+                                    <i class="fas fa-users"></i>
+                                    Company Size
+                                </label>
+                                <select id="companySize">
+                                    <option value="">Select Size</option>
+                                    <option value="1-10">1-10 employees</option>
+                                    <option value="11-50">11-50 employees</option>
+                                    <option value="51-200">51-200 employees</option>
+                                    <option value="201-500">201-500 employees</option>
+                                    <option value="500+">500+ employees</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="companyLocation">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Location *
+                                </label>
+                                <input type="text" id="companyLocation" placeholder="e.g., Ramallah, Palestine">
+                                <span class="error-message" id="companyLocationError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="companyPhone">
+                                    <i class="fas fa-phone"></i>
+                                    Phone Number
+                                </label>
+                                <input type="tel" id="companyPhone" placeholder="+970599123456">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="website">
+                                    <i class="fas fa-globe"></i>
+                                    Website
+                                </label>
+                                <input type="url" id="website" placeholder="https://example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">
+                                    <i class="fas fa-align-left"></i>
+                                    Company Description
+                                </label>
+                                <textarea id="description" rows="3" placeholder="Brief description of your company..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="companyProof">
+                                    <i class="fas fa-file-certificate"></i>
+                                    Company Verification Document * 
+                                    <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: normal;">
+                                        (PDF, DOC, DOCX, JPG, PNG - Max 5MB)
+                                    </span>
+                                </label>
+                                <div id="companyProofUploadArea" style="border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s;" onclick="document.getElementById('companyProofFile').click()">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--text-secondary); margin-bottom: 0.5rem;"></i>
+                                    <p style="margin: 0.5rem 0; color: var(--text-secondary);">
+                                        Click to upload or drag and drop
+                                    </p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+                                        Company registration certificate or official proof
+                                    </p>
+                                </div>
+                                <div style="margin-top: 0.75rem; padding: 0.75rem; background: var(--info-bg, #E3F2FD); border-left: 3px solid var(--info-color, #2196F3); border-radius: var(--radius-sm, 4px);">
+                                    <p style="margin: 0; font-size: 0.875rem; color: var(--info-text, #1976D2); line-height: 1.5;">
+                                        <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
+                                        <strong>Required:</strong> Please upload an official document that verifies your company's registration or legal status. This can be a business license, registration certificate, tax document, or any official document issued by a government authority. The document must be clear and readable.
+                                    </p>
+                                </div>
+                                <input type="file" id="companyProofFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;" onchange="handleCompanyProofFileSelect(event)">
+                                <div id="companyProofFileStatus" style="display: none; margin-top: 0.5rem; padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-md);">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span id="companyProofFileName" style="color: var(--text-primary);"></span>
+                                        <button type="button" onclick="clearCompanyProofFile()" style="background: none; border: none; color: var(--danger-color); cursor: pointer;">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <span class="error-message" id="companyProofError"></span>
+                            </div>
+                        </div>
+
+                        <!-- Supervisor Profile -->
+                        <div id="supervisorProfile" class="profile-section">
+                            <div class="form-group">
+                                <label for="supervisorFirstName">
+                                    <i class="fas fa-user"></i>
+                                    First Name *
+                                </label>
+                                <input type="text" id="supervisorFirstName" placeholder="Enter your first name">
+                                <span class="error-message" id="supervisorFirstNameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="supervisorLastName">
+                                    <i class="fas fa-user"></i>
+                                    Last Name *
+                                </label>
+                                <input type="text" id="supervisorLastName" placeholder="Enter your last name">
+                                <span class="error-message" id="supervisorLastNameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="employeeId">
+                                    <i class="fas fa-id-badge"></i>
+                                    Employee ID *
+                                </label>
+                                <input type="text" id="employeeId" placeholder="e.g., SUP2025001">
+                                <span class="error-message" id="employeeIdError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="supervisorUniversity">
+                                    <i class="fas fa-university"></i>
+                                    University *
+                                </label>
+                                <select id="supervisorUniversity">
+                                    <option value="">Select University</option>
+                                    <option value="Al-Quds University">Al-Quds University</option>
+                                    <option value="Al-Quds University (Bard College)">Al-Quds University (Bard College)</option>
+                                </select>
+                                <span class="error-message" id="supervisorUniversityError"></span>
+                            </div>
+
+                            <div class="form-group" id="supervisorFacultyGroup" style="display: none;">
+                                <label for="supervisorFaculty">
+                                    <i class="fas fa-building"></i>
+                                    Faculty *
+                                </label>
+                                <select id="supervisorFaculty">
+                                    <option value="">Select Faculty</option>
+                                </select>
+                                <span class="error-message" id="supervisorFacultyError"></span>
+                            </div>
+
+                            <div class="form-group" id="supervisorDepartmentGroup" style="display: none;">
+                                <label for="department">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    Departments (Majors) * 
+                                    <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: normal;">
+                                        (Select one or more majors you supervise)
+                                    </span>
+                                </label>
+                                <select id="department" multiple size="6">
+                                    <option value="">Select Faculty first</option>
+                                </select>
+                                <small style="display: block; margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                    Hold Ctrl (or Cmd on Mac) to select multiple majors
+                                </small>
+                                <span class="error-message" id="departmentError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="position">
+                                    <i class="fas fa-briefcase"></i>
+                                    Position/Title *
+                                </label>
+                                <input type="text" id="position" placeholder="e.g., Professor, Dr., Lecturer">
+                                <span class="error-message" id="positionError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="supervisorPhone">
+                                    <i class="fas fa-phone"></i>
+                                    Phone Number *
+                                </label>
+                                <input type="tel" id="supervisorPhone" placeholder="+970599123456">
+                                <span class="error-message" id="supervisorPhoneError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="officeLocation">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Office Location
+                                </label>
+                                <input type="text" id="officeLocation" placeholder="e.g., Building A, Room 302">
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button type="button" class="btn btn-back" onclick="goToStep(2)" style="flex: 1;">
+                                ← Back
+                            </button>
+                            <button type="submit" class="btn btn-next" id="registerBtn" style="flex: 2;">
+                                <span id="registerBtnText">
+                                    Create Account
+                                </span>
+                                <span id="registerBtnLoader" class="loader" style="display: none;"></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Footer -->
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/error-handler.js"></script>
+    <script src="../../js/core/validation.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/auth/register.js"></script>
+</body>
+</html>

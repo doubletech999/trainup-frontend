@@ -40,6 +40,14 @@
                     <i class="fas fa-star"></i>
                     <span>My Evaluations</span>
                 </a>
+                <a href="monthly-reflection.html" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Monthly Reflection</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
                 <a href="profile.html" class="nav-item">
                     <i class="fas fa-user"></i>
                     <span>Profile</span>
@@ -129,6 +137,10 @@
             </div>
 
             <div class="modal-body">
+                <div id="applicationError" class="error-message" style="display: none; margin-bottom: 1rem; padding: 1rem; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger-color); border-radius: var(--radius-md); color: var(--danger-color);">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="applicationErrorText"></span>
+                </div>
                 <div class="form-group">
                     <label for="coverLetter">
                         <i class="fas fa-file-alt"></i>
@@ -140,7 +152,16 @@
                         placeholder="Write a compelling cover letter explaining why you're interested in this position and what makes you a great fit..."
                         required
                     ></textarea>
-                    <small>Tip: Highlight your relevant skills and experience</small>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+                        <small>Tip: Highlight your relevant skills and experience</small>
+                        <small id="coverLetterCount" style="color: var(--text-secondary);">
+                            <span id="coverLetterLength">0</span> / 100 characters minimum
+                        </small>
+                    </div>
+                    <div id="coverLetterError" class="error-message" style="display: none; margin-top: 0.5rem; color: var(--danger-color); font-size: 0.875rem;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="coverLetterErrorText"></span>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -168,11 +189,12 @@
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/global-actions.js"></script>
-    <script src="../../js/internship-details.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/student/internship-details.js"></script>
 </body>
 </html>
+

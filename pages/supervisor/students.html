@@ -30,15 +30,23 @@
                 </a>
                 <a href="companies.html" class="nav-item">
                     <i class="fas fa-building"></i>
-                    <span>Verify Companies</span>
+                    <span>Companies</span>
                 </a>
                 <a href="internships.html" class="nav-item">
                     <i class="fas fa-briefcase"></i>
                     <span>Review Internships</span>
                 </a>
+                <a href="applications.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Review Applications</span>
+                </a>
                 <a href="students.html" class="nav-item active">
                     <i class="fas fa-user-graduate"></i>
                     <span>Monitor Students</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
                 </a>
                 <a href="reports.html" class="nav-item">
                     <i class="fas fa-chart-bar"></i>
@@ -178,6 +186,10 @@
                 <button class="btn btn-outline" onclick="closeStudentModal()">
                     Close
                 </button>
+                <button class="btn btn-success" id="verifyStudentBtn" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    Verify Email
+                </button>
                 <button class="btn btn-primary" id="viewProgressBtn">
                     <i class="fas fa-chart-line"></i>
                     View Progress Report
@@ -187,11 +199,16 @@
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/global-actions.js"></script>
-    <script src="../../js/supervisor-students.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/supervisor/students.js"></script>
+    <script>
+        // Add supervisor-pages class to body for color override
+        document.body.classList.add('supervisor-pages');
+    </script>
 </body>
 </html>
+

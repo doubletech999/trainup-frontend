@@ -40,6 +40,14 @@
                     <i class="fas fa-star"></i>
                     <span>My Evaluations</span>
                 </a>
+                <a href="monthly-reflection.html" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Monthly Reflection</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
                 <a href="profile.html" class="nav-item">
                     <i class="fas fa-user"></i>
                     <span>Profile</span>
@@ -101,19 +109,19 @@
             <!-- Alert Messages -->
             <div id="alertMessage" class="alert" style="display: none;"></div>
 
-            <!-- Search and Filters -->
+            <!-- Search and Filters - Inline Horizontal Layout -->
             <div class="content-section">
-                <div class="search-filters">
-                    <div class="form-group">
+                <div class="search-filters-inline" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
                         <input 
                             type="text" 
                             id="searchInput" 
                             placeholder="Search by title, company, or skills..."
                             onkeyup="filterInternships()"
+                            style="width: 100%;"
                         >
                     </div>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <select id="categoryFilter" class="form-control" onchange="filterInternships()">
+                    <select id="categoryFilter" class="form-control" onchange="filterInternships()" style="min-width: 180px;">
                             <option value="">All Categories</option>
                             <option value="Software Development">Software Development</option>
                             <option value="Data Science">Data Science</option>
@@ -121,13 +129,19 @@
                             <option value="Marketing">Marketing</option>
                             <option value="Engineering">Engineering</option>
                         </select>
-                        
-                        <select id="paidFilter" class="form-control" onchange="filterInternships()">
+                    <select id="paidFilter" class="form-control" onchange="filterInternships()" style="min-width: 150px;">
                             <option value="">All Types</option>
                             <option value="paid">Paid Only</option>
                             <option value="unpaid">Unpaid Only</option>
                         </select>
-                    </div>
+                    <button class="btn btn-primary" onclick="filterInternships()" style="min-width: 120px;">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                    <button class="btn btn-outline" onclick="clearFilters()" style="min-width: 100px;">
+                        <i class="fas fa-times"></i>
+                        Clear
+                    </button>
                 </div>
             </div>
 
@@ -149,10 +163,11 @@
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/internships.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/student/internships.js"></script>
 </body>
 </html>
+

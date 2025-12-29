@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Supervisor - TrainUp</title>
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Style for multiple select dropdowns */
+        select[multiple] {
+            min-height: 120px;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color, #E5E7EB);
+            border-radius: 12px;
+            background-color: var(--bg-secondary, #F9FAFB);
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: none;
+        }
+
+        select[multiple]:focus {
+            border-color: var(--primary-color, #2563EB);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            outline: none;
+        }
+
+        select[multiple] option {
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-secondary, #F9FAFB);
+            color: var(--text-primary, #111827);
+        }
+
+        select[multiple] option:checked {
+            background-color: var(--primary-color, #2563EB);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    TrainUp
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="companies.html" class="nav-item">
+                    <i class="fas fa-building"></i>
+                    <span>Companies</span>
+                </a>
+                <a href="internships.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Review Internships</span>
+                </a>
+                <a href="applications.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Review Applications</span>
+                </a>
+                <a href="students.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Monitor Students</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-info">
+                        <h4 id="supervisorName">Supervisor</h4>
+                        <p id="userEmail">supervisor@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>
+                        <span>Edit Profile</span>
+                        <i class="fas fa-edit"></i>
+                    </h1>
+                    <p>Update your supervisor profile information</p>
+                </div>
+                <div class="notifications-header">
+                    <div class="notification-icon-wrapper" onclick="goToNotificationsPage()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge hidden" id="notificationBadge">0</span>
+                    </div>
+                    <a href="profile.html" class="btn btn-outline">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </a>
+                </div>
+            </div>
+
+            <!-- Notifications Dropdown -->
+            <div class="notifications-dropdown" id="notificationsDropdown">
+                <div class="notifications-dropdown-header">
+                    <h3>Notifications</h3>
+                    <button class="mark-all-read" onclick="markAllNotificationsAsRead()">
+                        Mark all as read
+                    </button>
+                </div>
+                <div class="notifications-list" id="notificationsList">
+                    <div class="notifications-empty">
+                        <i class="fas fa-bell-slash"></i>
+                        <p>No notifications</p>
+                    </div>
+                </div>
+                <div class="notifications-dropdown-footer">
+                    <a href="notifications.html">View all notifications</a>
+                </div>
+            </div>
+
+            <div id="alertMessage" class="alert" style="display: none;"></div>
+
+            <form id="profileForm">
+                <div class="content-section">
+                    <h2 style="margin-bottom: 1.5rem;">Personal Information</h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">
+                                <i class="fas fa-user"></i>
+                                First Name *
+                            </label>
+                            <input type="text" id="firstName" required>
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">
+                                <i class="fas fa-user"></i>
+                                Last Name *
+                            </label>
+                            <input type="text" id="lastName" required>
+                            <span class="error-message" id="lastNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneNumber">
+                                <i class="fas fa-phone"></i>
+                                Phone Number
+                            </label>
+                            <input type="tel" id="phoneNumber" placeholder="+970599123456">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 style="margin-bottom: 1.5rem;">Professional Information</h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group form-group-full">
+                            <label for="universityName">
+                                <i class="fas fa-university"></i>
+                                University *
+                            </label>
+                            <select id="universityName" required>
+                                <option value="">Select University</option>
+                                <option value="Al-Quds University">Al-Quds University</option>
+                                <option value="Al-Quds University (Bard College)">Al-Quds University (Bard College)</option>
+                            </select>
+                            <span class="error-message" id="universityNameError"></span>
+                        </div>
+
+                        <div class="form-group form-group-full" id="facultyGroup" style="display: none;">
+                            <label for="faculty">
+                                <i class="fas fa-building"></i>
+                                Faculty *
+                            </label>
+                            <select id="faculty">
+                                <option value="">Select Faculty</option>
+                            </select>
+                            <span class="error-message" id="facultyError"></span>
+                        </div>
+
+                        <div class="form-group form-group-full" id="departmentGroup" style="display: none;">
+                            <label for="department">
+                                <i class="fas fa-graduation-cap"></i>
+                                Departments (Majors) * 
+                                <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: normal;">
+                                    (Select one or more majors you supervise)
+                                </span>
+                            </label>
+                            <select id="department" multiple size="6">
+                                <option value="">Select Faculty first</option>
+                            </select>
+                            <small style="display: block; margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                Hold Ctrl (or Cmd on Mac) to select multiple majors
+                            </small>
+                            <span class="error-message" id="departmentError"></span>
+                        </div>
+
+                        <div class="form-group form-group-full">
+                            <label for="position">
+                                <i class="fas fa-user-tie"></i>
+                                Position / Title *
+                            </label>
+                            <input type="text" id="position" required placeholder="e.g., Professor, Associate Professor, Assistant Professor">
+                            <span class="error-message" id="positionError"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                    <a href="profile.html" class="btn btn-outline">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        <span id="saveBtnText">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </span>
+                        <span id="saveBtnLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/supervisor/edit-profile.js"></script>
+    <script>
+        // Add supervisor-pages class to body for color override
+        document.body.classList.add('supervisor-pages');
+    </script>
+</body>
+</html>
+

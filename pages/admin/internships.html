@@ -163,6 +163,9 @@
                 <button class="filter-tab" data-filter="REJECTED" onclick="filterInternships('REJECTED')">
                     Rejected (<span id="countRejected">0</span>)
                 </button>
+                <button class="filter-tab" data-filter="ARCHIVED" onclick="filterInternships('ARCHIVED')">
+                    Archived (<span id="countArchived">0</span>)
+                </button>
             </div>
 
             <!-- Internships List -->
@@ -193,7 +196,7 @@
                 <div class="form-group" style="margin-top: 1.5rem;">
                     <label for="adminNotes">
                         <i class="fas fa-comment"></i>
-                        Admin Notes (Optional)
+                        Admin Notes
                     </label>
                     <textarea
                         id="adminNotes"
@@ -207,11 +210,11 @@
                 <button class="btn btn-outline" onclick="closeReviewModal()">
                     Cancel
                 </button>
-                <button class="btn btn-outline" id="rejectBtn" style="border-color: var(--danger-color); color: var(--danger-color);">
+                <button class="btn btn-outline" id="rejectBtn" onclick="handleRejectClick()" style="border-color: var(--danger-color); color: var(--danger-color);">
                     <i class="fas fa-times"></i>
                     Reject
                 </button>
-                <button class="btn btn-primary" id="approveBtn">
+                <button class="btn btn-primary" id="approveBtn" onclick="handleApproveClick()">
                     <i class="fas fa-check"></i>
                     Approve & Publish
                 </button>
@@ -220,11 +223,13 @@
     </div>
 
     <!-- JavaScript Files -->
-    <script src="../../js/config.js"></script>
-    <script src="../../js/auth.js"></script>
-    <script src="../../js/api.js"></script>
-    <script src="../../js/notifications-handler.js"></script>
-    <script src="../../js/global-actions.js"></script>
-    <script src="../../js/admin-internships.js"></script>
+    <script src="../../js/core/config.js"></script>
+    <script src="../../js/core/auth.js"></script>
+    <script src="../../js/core/api.js"></script>
+    <script src="../../js/core/notifications-handler.js"></script>
+    <script src="../../js/core/global-actions.js"></script>
+    <script src="../../js/admin/internships.js"></script>
 </body>
 </html>
+
+
